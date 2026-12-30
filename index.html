@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dorm Laundry Tracker</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        background: #f6f7f9;
+        color: #18181b;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      button {
+        padding: 0.55rem 0.9rem;
+        border: 1px solid #d4d4d8;
+        border-radius: 8px;
+        background: #ffffff;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      h2 {
+        margin: 1.5rem 0 0.75rem;
+        font-size: 1.1rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+        gap: 0.75rem;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e4e4e7;
+        border-radius: 10px;
+        padding: 0.85rem;
+      }
+      .id {
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+      .status {
+        margin-top: 0.35rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .AVAILABLE { color: #15803d; }
+      .RUNNING { color: #b45309; }
+      .DONE_WAITING { color: #b91c1c; }
+      .meta {
+        margin-top: 0.25rem;
+        font-size: 0.8rem;
+        color: #52525b;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1 style="margin: 0; font-size: 1.5rem;">Dorm Laundry Tracker</h1>
+        <div id="last-updated" class="meta">Waiting for sheet data...</div>
+      </div>
+      <button id="refresh-btn" type="button">Refresh</button>
+    </header>
+
+    <h2>Washers (W1–W6)</h2>
+    <div id="washers-grid" class="grid"></div>
+
+    <h2>Dryers (D1–D6)</h2>
+    <div id="dryers-grid" class="grid"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
